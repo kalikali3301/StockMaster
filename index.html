@@ -1,0 +1,202 @@
+```html
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ title }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>{{ title }}</h1>
+        <p class="subtitle">Система управления складскими запасами</p>
+
+        <!-- Статистика склада -->
+
+        <div class="stats">
+
+            <div class="stat-card">
+                <h3>Товарные позиции</h3>
+                <p>{{ total_products }}</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Всего единиц</h3>
+                <p>{{ total_quantity }}</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Стоимость склада</h3>
+                <p>{{ total_value }} грн.</p>
+            </div>
+
+        </div>
+
+        <!-- Поиск и фильтрация -->
+
+        <h2>Список товаров</h2>
+
+        <form action="/" method="GET" class="search-form">
+
+            <input
+                type="text"
+                name="search"
+                placeholder="Введите название товара..."
+                value="{{ search_query }}"
+            >
+
+            <select name="category">
+                <option value="">Все категории</option>
+
+                {% for category in categories %}
+                    <option value="{{ category }}"
+                        {% if selected_category == category %}selected{% endif %}>
+                        {{ category }}
+                    </option>
+                {% endfor %}
+
+            </select>
+
+            <button type="submit">Найти</button>
+
+            <a href="/">Сбросить</a>
+
+        </form>
+
+        <!-- Добавление товара -->
+
+        <h2>Добавить товар</h2>
+
+        <form action="/add" method="POST" class="product-form">
+
+            <input
+                type="text"
+                name="name"
+                placeholder="Название товара"
+                required
+            >
+
+            <input
+                type="number"
+                name="price"
+                placeholder="Цена"
+                required
+            >
+
+            <input
+                type="number"
+                name="quantity"
+                placeholder="Количество"
+                required
+            >
+
+            <input
+                type="text"
+                name="category"
+                placeholder="Категория"
+                required
+            >
+
+            <button type="submit">Добавить товар</button>
+
+        </form>
+
+        <!-- Изменение остатка -->
+
+        <h2>Изменить остаток</h2>
+
+        <form action="/update" method="POST" class="product-form">
+
+            <input
+                type="text"
+                name="name"
+                placeholder="Название товара"
+                required
+            >
+
+            <input
+                type="number"
+                name="quantity"
+                placeholder="Новое количество"
+                min="0"
+                required
+            >
+
+            <button type="submit">Обновить остаток</button>
+
+        </form>
+
+        <!-- Списание товара -->
+
+        <h2>Списание товара</h2>
+
+        <form action="/remove" method="POST" class="product-form">
+
+            <input
+                type="text"
+                name="name"
+                placeholder="Название товара"
+                required
+            >
+
+            <input
+                type="number"
+                name="quantity"
+                placeholder="Количество для списания"
+                min="1"
+                required
+            >
+
+            <button type="submit">Списать товар</button>
+
+        </form>
+
+        <!-- Полное удаление позиции -->
+
+        <h2>Удалить товарную позицию</h2>
+
+        <form action="/delete" method="POST" class="product-form">
+
+            <input
+                type="text"
+                name="name"
+                placeholder="Название товара для удаления"
+                required
+            >
+
+            <button type="submit">Удалить позицию</button>
+
+        </form>
+
+        <!-- Таблица товаров -->
+
+        <table>
+
+            <tr>
+                <th>Название</th>
+                <th>Цена</th>
+                <th>Количество</th>
+                <th>Категория</th>
+            </tr>
+
+            {% for product in products %}
+
+            <tr>
+                <td>{{ product["name"] }}</td>
+                <td>{{ product["price"] }} грн.</td>
+                <td>{{ product["quantity"] }} шт.</td>
+                <td>{{ product["category"] }}</td>
+            </tr>
+
+            {% endfor %}
+
+        </table>
+
+    </div>
+
+</body>
+</html>
+```
